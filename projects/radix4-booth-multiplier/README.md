@@ -29,3 +29,7 @@ make test-netlist
 The RTL test checks 69,642 products against signed multiplication and checks the ready handshake on every transaction. It covers the seven original course vectors, every first operand with the second operand fixed at `-32768`, and 4,096 randomized pairs. The Yosys-generated generic netlist passes a 4,106-vector subset. `make synth` writes the generic netlist and log to `build/`.
 
 The coursework also included a 45 nm ASIC synthesis study and Cyclone IV E FPGA timing simulation. The portfolio version adds one guard bit to the adder and partial-product register. This represents `-2 × -32768` without overflow and fixes the `2 × -32768` boundary case. The results above are from a fresh generic synthesis and simulation of the revised design.
+
+## Coursework files
+
+[Final report](coursework/submitted-report.pdf), [editable report](coursework/report-source.md), [waveforms and figures](coursework/Figures/), and [original RTL, simulation, and synthesis artifacts](coursework/original-design/). The original design is the coursework record. Use the `rtl/` and `tests/` directories above for the revised, verified design.

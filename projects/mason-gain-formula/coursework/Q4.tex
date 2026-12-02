@@ -1,0 +1,215 @@
+% Insert on the blank page between Questions 3 and 5.
+% Requires amsmath. Submit sfg_mason.m and run_sfg_mason.m with the report.
+% In a Persian XePersian document, enclose this snippet in \begin{latin}...\end{latin}.
+% Notes_Mahdis.pdf, PDF page 13, gives the node equation and Mason's rule.
+\subsection*{(a) MATLAB implementation}
+
+\subsubsection*{1. Graph representation}
+\[
+\begin{array}{c|ccccc}
+\text{Node} &1&2&3&4&5\\ \hline
+\text{Signal}&R&X_1&X_2&X_3&Y
+\end{array}
+\qquad
+A=\begin{bmatrix}
+0&1&0&G_4&0\\
+0&0&G_1&0&G_5\\
+0&-H_1&0&G_2&0\\
+0&0&-H_3&-H_2&G_3\\
+0&0&0&0&0
+\end{bmatrix},
+\qquad (r,o)=(1,5).
+\]
+In row $i$ and column $j$, $A_{ij}$ is the gain from node $i$ to
+node $j$. For example, $A_{14}=G_4$ gives $R\to X_3$,
+$A_{32}=-H_1$ gives $X_2\to X_1$, and $A_{44}=-H_2$ is the
+self-loop at $X_3$. The other negative branch is $A_{43}=-H_3$.
+Each node sums its incoming branch signals. Sum parallel branch
+gains before forming $A$.
+
+\subsubsection*{2. Function and input validation}
+\verb|sfg_mason(A,r,o)| validates the matrix and node indices,
+simplifies the gains, and checks that column $r$ is zero. It returns the
+node sequences and gains in \verb|paths| and \verb|loops|, the
+non-touching sets in \verb|nontouchingSets|, and the results of Mason's
+rule in \verb|delta|, \verb|deltaK|, and \verb|transfer|.
+\verb|run_sfg_mason| runs the examples and prints the results of each stage.
+For example, $A=\left[\begin{smallmatrix}0&0\\1&0\end{smallmatrix}\right]$
+with $(r,o)=(1,2)$ raises \verb|sfg_mason:IncomingSource| because node~1 has
+an incoming branch.
+
+\subsubsection*{3. Forward paths}
+Depth-first search in \verb|findPaths| visits unvisited neighbors and stops
+as soon as it reaches the output. It gives four paths for Figure~4.
+\[
+\begin{array}{c|l|l}
+ & \text{Node sequence} & \text{Gain} \\ \hline
+P_1&1\to2\to3\to4\to5&G_1G_2G_3\\
+P_2&1\to2\to5&G_5\\
+P_3&1\to4\to3\to2\to5&G_4G_5H_1H_3\\
+P_4&1\to4\to5&G_4G_3
+\end{array}
+\]
+
+\subsubsection*{4. Simple loops}
+\verb|findLoops| closes a loop on returning to its start. Every other
+node on that traversal must be unvisited and larger than the start node.
+This counts each directed loop once, including self-loops.
+\[
+\begin{array}{c|c|c|l}
+ & \text{Closed sequence} & \text{Node set} & \text{Gain} \\ \hline
+L_1&2\to3\to2&\{2,3\}&-G_1H_1\\
+L_2&3\to4\to3&\{3,4\}&-G_2H_3\\
+L_3&4\to4&\{4\}&-H_2
+\end{array}
+\]
+
+\subsubsection*{5. Non-touching loop sets}
+\verb|findSets| adds loops in increasing ID order and admits a new
+loop only when its nodes are disjoint from all nodes already in the set.
+It continues until no further extension is possible.
+The only set of order two is $\{L_1,L_3\}$, with gain product $G_1H_1H_2$.
+There are no sets of order three or higher.
+
+\subsubsection*{6. Mason determinant}
+\verb|determinantFromSets| adds each set's gain product with sign
+$(-1)^q$ for a set of $q$ loops. For Figure~4,
+\[
+\begin{aligned}
+\Delta
+ &= 1-\bigl[(-G_1H_1)+(-G_2H_3)+(-H_2)\bigr]+(-G_1H_1)(-H_2)\\
+ &= 1+G_1H_1+G_2H_3+H_2+G_1H_1H_2.
+\end{aligned}
+\]
+For the specified gains $G_1=1/(s+1)$, $G_2=1/(s+2)$, $H_2=1/(s+3)$,
+and $G_3=G_4=G_5=H_1=H_3=1$, this gives
+\[
+\begin{aligned}
+\Delta(s)
+ &=1+\frac{1}{s+1}+\frac{1}{s+2}+\frac{1}{s+3}
+    +\frac{1}{(s+1)(s+3)}\\
+ &=\frac{s^3+9s^2+24s+19}{(s+1)(s+2)(s+3)}.
+\end{aligned}
+\]
+
+\subsubsection*{7. Path cofactors}
+For each path, the determinant uses only loop sets whose members have
+no nodes in common with that path.
+\[
+\begin{array}{c|c|c|l}
+ & \text{Loops removed} & \text{Loops retained} & \Delta_k \\ \hline
+P_1&L_1,L_2,L_3&\varnothing&1\\
+P_2&L_1&L_2,L_3&1+G_2H_3+H_2\\
+P_3&L_1,L_2,L_3&\varnothing&1\\
+P_4&L_2,L_3&L_1&1+G_1H_1
+\end{array}
+\]
+In the $P_2$ cofactor, $L_2$ and $L_3$ touch at node~4, so their
+product is absent.
+
+\subsubsection*{8. Transfer function and independent check}
+\[
+\begin{aligned}
+N &= G_1G_2G_3+G_5(1+G_2H_3+H_2)
+        +G_4G_5H_1H_3+G_3G_4(1+G_1H_1),\\
+N&=\sum_k P_k\Delta_k,\qquad T(s)=\frac{N}{\Delta},\qquad Y(s)=T(s)R(s).
+\end{aligned}
+\]
+For the specified gains,
+\[
+N(s)=\frac{3s^2+15s+16}{(s+1)(s+3)},\qquad
+\boxed{T(s)=\frac{3s^3+21s^2+46s+32}{s^3+9s^2+24s+19}}.
+\]
+The reference calculation uses $v=A^{\mathsf T}v+e_1R(s)$.
+For $z=v/R(s)$, solve $(I-A^{\mathsf T})z=e_1$ using the
+nonconjugating transpose \verb|A.'|, and use $z_5$ as the reference.
+In particular, eliminating $X_1=R-H_1X_2$ gives
+\[
+\begin{bmatrix}1+G_1H_1&H_3\\-G_2&1+H_2\end{bmatrix}
+\begin{bmatrix}X_2\\X_3\end{bmatrix}
+=\begin{bmatrix}G_1\\G_4\end{bmatrix}R,
+\qquad Y=G_5(R-H_1X_2)+G_3X_3.
+\]
+The reduced system has determinant $(1+G_1H_1)(1+H_2)+G_2H_3=\Delta$.
+Substituting its solution into $Y$ gives $N/\Delta$. Thus
+$T-z_5=0$ and $\Delta-\det(I-A^{\mathsf T})=0$ in both runs.
+
+\subsubsection*{Required tests}
+The runner checks the following results. It also checks both reference
+differences on every valid graph.
+\[
+\begin{array}{c|l|l}
+\text{Test} & \text{Paths and loops} & (\Delta,T) \\ \hline
+1 & 1\to2\to3,\ 1\to3;\ \text{no loops} & (1,G_1G_2+G_3)\\
+2 & 1\to2\to3;\ 2\to2 & (1+H,G_1G_2/(1+H))\\
+3 & 1\to2\to3\to4\to5;\ 2\to2,\ 3\to3,\ 4\to4 &
+  (D_3,1/D_3)\\
+4 & 1\to2\to3;\ 2\to3\to2 & (1+GH,G/(1+GH))\\
+5 & \text{No path};\ 2\to2 & (1+H,0)\\
+6\text{a} & \text{Incoming branch at the source} & \text{Input error}\\
+6\text{b} & \text{Unit self-loop at node 2} & \text{Identically zero }\Delta
+\end{array}
+\]
+In Test~3, $D_3=(1+a)(1+b)(1+c)$, with all three non-touching
+pairs and the triple $\{L_1,L_2,L_3\}$. In Test~4, the forward path
+ends at node~3 even though that node has an outgoing branch.
+For the renumbering check, new node $i$ corresponds to old node
+$p_i$, with $p=(4,1,5,2,3)$. Using $A(p,p)$ and $(r,o)=(2,3)$
+leaves $T(s)$ and $\Delta$ invariant.
+
+\subsection*{(b) Hand calculation for Figure 4}
+Reading directly from the graph gives the four paths and three loops
+listed in Steps~3 and~4. The loops on $X_1\leftrightarrow X_2$ and
+$X_3\to X_3$ are the only disjoint pair. The branch $X_3\to X_2$
+also gives the forward path $R\to X_3\to X_2\to X_1\to Y$.
+Removing loops touching each path in turn gives
+$(1,\,1+G_2H_3+H_2,\,1,\,1+G_1H_1)$ for the four cofactors.
+Substitution in Mason's formula yields
+\[
+\frac{Y(s)}{R(s)}=
+\frac{G_1G_2G_3+G_5(1+G_2H_3+H_2)+G_4G_5H_1H_3+G_3G_4(1+G_1H_1)}
+     {(1+G_1H_1)(1+H_2)+G_2H_3}.
+\]
+Using the specified rational gains gives
+$(s+2)(3s^2+15s+16)/(s^3+9s^2+24s+19)$.
+These symbolic and rational expressions are the two transfer functions
+checked by the runner.
+
+\subsection*{(c) Hand calculation for Figure 5}
+Write $i$ for node $x_i$. The simple loops are
+\[
+\begin{array}{c|l|r}
+ & \text{Closed sequence} & \text{Gain} \\ \hline
+L_1&1\to2\to1&-4/s\\
+L_2&1\to2\to3\to4\to5\to6\to1&-15/s^6\\
+L_3&3\to4\to3&5/s^2\\
+L_4&5\to6\to5&-5/s^3
+\end{array}
+\]
+All pairs within $\{L_1,L_3,L_4\}$ are non-touching and that set is
+also the only non-touching triple. $L_2$ touches every other loop. Hence
+\[
+\Delta=(1-L_1)(1-L_3)(1-L_4)-L_2
+ =\frac{s^6+4s^5-5s^4-15s^3+20s^2-25s-85}{s^6},
+\]
+where the $L_i$ in the formula denote the corresponding loop gains.
+For a path, each factor $1-L_i$ below corresponds to a loop disjoint
+from its nodes.
+\[
+\begin{array}{c|l|r|l}
+ & \text{Node sequence} & \text{Gain} & \Delta_k \\ \hline
+P_1&R\to1\to2\to3\to4\to5\to6\to C&-30/s^6&1\\
+P_2&R\to1\to2\to C&1/s&(1-L_3)(1-L_4)\\
+P_3&R\to3\to4\to5\to6\to1\to2\to C&-6/s^6&1\\
+P_4&R\to3\to4\to5\to6\to C&-12/s^5&1-L_1\\
+P_5&R\to5\to6\to1\to2\to C&-1/s^4&1-L_3\\
+P_6&R\to5\to6\to C&-2/s^3&(1-L_1)(1-L_3)
+\end{array}
+\]
+\[
+\sum_{k=1}^6P_k\Delta_k=\frac{s^5-7s^3-4s^2-2s-64}{s^6},
+\qquad
+\boxed{\frac{C(s)}{R(s)}=
+\frac{s^5-7s^3-4s^2-2s-64}
+     {s^6+4s^5-5s^4-15s^3+20s^2-25s-85}}.
+\]

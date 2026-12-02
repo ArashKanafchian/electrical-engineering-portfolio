@@ -16,3 +16,7 @@ python3 harmonic_distortion.py
 ```
 
 The schematic gives the component values and transient source settings for reconstructing the original circuit in PSpice.
+
+## Coursework files
+
+[Submitted PSpice report](coursework/submitted-report.pdf), [editable report](coursework/report-source.md), and [figures and calculations](coursework/).

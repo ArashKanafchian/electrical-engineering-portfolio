@@ -17,3 +17,7 @@ jupyter nbconvert --to notebook --execute spam_naive_bayes.ipynb \
 The run writes `word_probabilities.csv` and an executed copy of the notebook. The included CSV contains 60 invented messages. Its scores verify the workflow and should not be used as performance estimates on real email. To use your own authorized data, set `SPAM_DATASET` to a CSV path with `text` and `spam` columns. The labels must be `0` and `1`, with at least five examples per class.
 
 The source submission scored only terms that are present. This public notebook retains that scoring convention, uses a stratified split, and ships with synthetic data so it can run offline after dependency installation.
+
+## Coursework files
+
+[Archived notebook and derived statistics](coursework/). The runnable notebook above uses a synthetic corpus. The archived token table preserves the statistics with identifiers in place of private tokens.

@@ -9,3 +9,7 @@ MATLAB with Symbolic Math Toolbox is required. From this directory, run `run_sfg
 To use a different graph, construct an adjacency matrix where `A(i,j)` represents the gain from node `i` to node `j`, then call `sfg_mason(A, inputNode, outputNode)`. The input node must have no incoming edges. The returned structure includes `transfer`, `paths`, `loops`, `delta`, and the two independent checks.
 
 Original coursework by MohammadReza Kanafchian, University of Tehran.
+
+## Coursework files
+
+[Submitted calculation and MATLAB verification](coursework/submitted-report.pdf), [LaTeX source](coursework/Q4.tex), and [original MATLAB scripts](coursework/).

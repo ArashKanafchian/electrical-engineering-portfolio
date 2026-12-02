@@ -1,0 +1,17 @@
+# ASIC synthesis script for Sequential Radix-4 Booth Multiplier (45nm Library)
+read_verilog -sv ../01_Design/Q1_a_datapath.sv
+read_verilog -sv ../01_Design/Q1_b_controller.sv
+read_verilog -sv ../01_Design/Q1_c_top_module.sv
+
+hierarchy -top top_module
+proc; opt; fsm; opt; wreduce; opt; share; opt; alumacc; opt; techmap; opt;
+flatten; opt;
+
+dfflibmap -liberty 02_NangateOpenCellLibrary_45nm.lib
+abc -g AND,NAND,OR,NOR,XOR,XNOR,MUX
+
+clean
+opt
+
+write_verilog -noattr Q3_b_netlist_post_synth.v
+stat

@@ -1,0 +1,7 @@
+# Quartus II Settings File (.qsf) for Cyclone IV E FPGA Target
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE115F29C7
+set_global_assignment -name TOP_LEVEL_ENTITY top_module
+set_global_assignment -name SYSTEMVERILOG_FILE ../01_Design/01_datapath.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../01_Design/02_controller.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../01_Design/03_top_module.sv

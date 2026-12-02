@@ -18,3 +18,7 @@ A series of eight University of Tehran electronics laboratory studies covering o
 The figures are exported circuit and waveform views. The CSV files contain a PSpice DC sweep and a table transcribed from the documented Zener load test. An empty resistance in the Zener data indicates the no-load reference. The reported voltage changes use the no-load output as the denominator.
 
 The original lab simulations used PSpice and Multisim. This collection contains measurement records rather than a full runnable simulator project for each experiment.
+
+## Coursework files
+
+[Coursework archive](coursework/) with the submitted PDFs for Labs 2 through 8, report notes, original figures, Lab 4 Multisim circuit, and Lab 5 PSpice exports. Lab 1 is represented by its report notes.

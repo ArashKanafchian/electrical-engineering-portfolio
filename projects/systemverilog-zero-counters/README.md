@@ -30,3 +30,7 @@ make timing
 | Expression | 47 ns |
 
 Settling time is measured from the input transition to the final change of either output bit. These values come from the specified Verilog primitive and expression delays in Icarus Verilog 13.0. They describe the behavior of the simulation models.
+
+## Coursework files
+
+[Submitted report](coursework/submitted-report.pdf) covering the transistor-level, gate-level, and expression-based implementations.

@@ -15,3 +15,7 @@ MohammadReza Kanafchian designed and analyzed a 12 V, AC-coupled BJT amplifier f
 Open `amplifier.cir` in LTspice, choose Run, and plot `V(out)` to inspect the AC sweep. The batch equivalent is `LTspice.exe -b amplifier.cir`. LTspice 26.0.2 converged and measured 16.35 dB (about 6.57 V/V) at 20 kHz.
 
 The netlist reconstructs the reported topology and resistor values using self-contained generic transistor models. The original PSpice trace used the simulator's BC368 and Q2N4355 part models. Compare the reconstructed sweep with the original trace with those model differences in mind.
+
+## Coursework files
+
+[Submitted PSpice report](coursework/submitted-report.pdf), [editable report](coursework/report-source.md), and [simulation screenshots](coursework/imgs/).

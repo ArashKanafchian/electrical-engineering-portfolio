@@ -1,10 +1,10 @@
 # Electrical Engineering Portfolio
 
-Project work by MohammadReza Kanafchian, an electrical engineering undergraduate at the University of Tehran. Each project describes the design, source files, prerequisites, and verification or results available for that project.
+Project work by MohammadReza Kanafchian, an electrical engineering undergraduate at the University of Tehran. Each project describes the design, source files, prerequisites, and verification or results available for that project. The project READMEs link to the submitted reports, original source, figures, and models in `coursework/`.
 
 ## Computational neuroscience
 
-- **NeuroConnect.** Python analysis of visual response timing across mouse brain regions using International Brain Laboratory recordings. [Code and results](https://github.com/ArashKanafchian/ibl-q3-brainwide-latency)
+- **NeuroConnect.** Python analysis of visual response timing across mouse brain regions using International Brain Laboratory recordings. [Full analysis report](projects/neuroconnect) · [Code and results](https://github.com/ArashKanafchian/ibl-q3-brainwide-latency)
 
 ## Digital design
 

@@ -29,3 +29,7 @@ make test-netlist
 The RTL test checks both implementations on 67,608 vectors. It covers every opcode, signed edge cases, randomized inputs, and all 65,536 possible values of `N` for opcode `001`. The Yosys-generated generic netlists pass a 2,072-vector subset. `make synth` writes both generic netlists and synthesis logs to `build/`.
 
 In the verified Yosys 0.66 run, the behavioral design mapped to 671 generic cells and the structural design mapped to 491. These counts compare the two implementations under the same synthesis flow.
+
+## Coursework files
+
+[Submitted report](coursework/submitted-report.pdf), [expanded report](coursework/expanded-report.pdf), and [hand-drawn datapath](coursework/hand-drawn-datapath.pdf).

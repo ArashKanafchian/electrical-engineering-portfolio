@@ -20,3 +20,7 @@ MATLAB R2025b was used for the models. The RLC and suspension MATLAB scripts req
 The noiseless synthetic echoes use an idealized carrier and frequencies centered on FFT bins. The phase-based range estimate assumes a delay within the unambiguous phase interval. These experiments use simulated data.
 
 Original coursework by MohammadReza Kanafchian, University of Tehran. The portfolio version uses local output paths and a public-domain music example with a corrected silence threshold.
+
+## Coursework files
+
+[Submitted report](coursework/submitted-report.pdf), [original MATLAB scripts and audio](coursework/), and [original Simulink models](coursework/original-models/). The top-level scripts and models run the verified demonstrations.

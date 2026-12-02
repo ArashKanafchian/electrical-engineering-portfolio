@@ -26,3 +26,7 @@ In MATLAB R2025b, the test harness returned a near-open secondary voltage of 39.
 The archived short-circuit measurements give 21.45 Ω series resistance and 83.3 mH leakage inductance. A separate calculation from magnetic reluctance gave approximately 83.1 mH. The open-circuit results give approximately 15.24 kΩ core-loss resistance and 15.08 H magnetizing inductance. Run `reproduce_report_parameters` in base MATLAB to recompute the four equivalent-circuit values from these archived simulation measurements.
 
 Original coursework by MohammadReza Kanafchian, University of Tehran.
+
+## Coursework files
+
+[Submitted report](coursework/submitted-report.pdf), [simulation figures](coursework/figures/), and [original Simulink variants](coursework/original-models/).
