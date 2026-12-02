@@ -1,0 +1,7 @@
+load_resistance_ohms,output_voltage_v,load_regulation_percent
+,4.68509,
+47,0.77429,83.48
+100,1.51512,67.66
+560,4.64883,0.77
+1000,4.67166,0.29
+10000,4.68456,0.01

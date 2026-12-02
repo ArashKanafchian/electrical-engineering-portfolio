@@ -1,0 +1,4 @@
+.ipynb_checkpoints/
+spam_naive_bayes.executed.ipynb
+word_probabilities.csv
+.venv/

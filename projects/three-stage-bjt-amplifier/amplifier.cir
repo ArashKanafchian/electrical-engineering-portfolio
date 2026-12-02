@@ -1,0 +1,38 @@
+Three-stage BJT amplifier: common base, common emitter, emitter follower
+* Portable reconstruction from the project report with fitted generic BJT models.
+VCC supply 0 12
+VS source 0 AC 1
+RS source input 50
+C1 input sense 1u
+RE2 sense 0 500
+RE1 emitter1 sense 100
+RB1 supply base1 50k
+RB2 base1 0 5.88k
+C2 base1 0 1u
+RC1 supply collector1 10k
+Q1 collector1 base1 emitter1 input_npn
+
+C3 collector1 base2 1u
+RB3 supply base2 360k
+RB4 base2 0 180k
+RE3 supply emitter2 1k
+RC3 collector2 0 318.3
+Q2 collector2 base2 emitter2 stage_pnp
+
+C4 collector2 base3 1u
+RB5 supply base3 409.846k
+RB6 base3 0 360k
+RC4 supply collector3 1k
+RE4 emitter3 tap 500
+RE5 tap 0 500
+C5 tap out 1u
+RL out 0 2.933443k
+Q3 collector3 base3 emitter3 output_npn
+
+.model input_npn NPN (IS=1.6e-14 BF=144 CJE=20p CJC=8p TF=0.5n)
+.model stage_pnp PNP (IS=1.2e-11 BF=187 CJE=25p CJC=12p TF=0.7n)
+.model output_npn NPN (IS=1.6e-14 BF=130 CJE=20p CJC=8p TF=0.5n)
+.ac dec 100 10 100k
+.meas ac gain_20khz FIND mag(V(out)) AT=20k
+.meas ac input_ratio_20khz FIND mag(V(input)) AT=20k
+.end

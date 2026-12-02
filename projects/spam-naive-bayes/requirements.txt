@@ -1,0 +1,6 @@
+nbconvert
+ipykernel
+nltk
+numpy
+pandas
+scikit-learn
